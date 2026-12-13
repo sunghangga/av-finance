@@ -14,7 +14,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzefPaxgnunO88u7BtYJdoS-1ZANcn5cRZeCzZG6u3dVAINz-QnZBKTkzUIiy-YC5JB/exec";
-    if (location.search.indexOf("add=1") === -1) location.replace(SCRIPT_URL);
+    const fromHome = navigator.standalone === true
+      || matchMedia("(display-mode: standalone)").matches;
+    const adding = new URLSearchParams(location.search).has("add");
+    if (fromHome || !adding) location.replace(SCRIPT_URL);
   </script>
 </head>
 <body></body>
